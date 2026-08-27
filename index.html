@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แก้ไข PDF ออนไลน์ฟรี | รวม PDF แปลง PDF เป็น JPG | My Dear PDF</title>
+<meta name="description" content="เครื่องมือ PDF ออนไลน์ฟรีสำหรับแก้ไข PDF เพิ่มข้อความ วาด เซ็นชื่อ ใส่รูปภาพ รวมไฟล์ PDF แปลง PDF เป็น JPG และสแกนเอกสาร ใช้งานง่ายในเบราว์เซอร์">
+<meta name="keywords" content="แก้ไข PDF ออนไลน์, แก้ PDF ฟรี, แก้ไขไฟล์ PDF, รวม PDF, แปลง PDF เป็น JPG, PDF เป็น JPG, สแกนเอกสาร, เซ็น PDF, PDF ออนไลน์">
+<meta name="robots" content="index, follow">
+<meta name="author" content="My Dear PDF Studio">
+<meta name="theme-color" content="#FF6FA5">
+<link rel="canonical" href="/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="แก้ไข PDF ออนไลน์ฟรี | My Dear PDF">
+<meta property="og:description" content="แก้ไข รวม แปลง และสแกน PDF ออนไลน์ ใช้งานง่ายและประมวลผลไฟล์ในเบราว์เซอร์">
+<meta property="og:site_name" content="My Dear PDF Studio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="แก้ไข PDF ออนไลน์ฟรี | My Dear PDF">
+<meta name="twitter:description" content="เครื่องมือ PDF ออนไลน์สำหรับแก้ไข รวม แปลง และสแกนเอกสาร">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --cream:#FFF7F0;
+  --paper:#FFFDFB;
+  --blush:#FFD9E8;
+  --blush-2:#FFC1DA;
+  --pink:#FF6FA5;
+  --pink-deep:#E24E86;
+  --peach:#FFB37C;
+  --peach-2:#FFCFA0;
+  --coral:#FF7A4D;
+  --ink:#4A2E3B;
+  --ink-soft:#8B6B72;
+  --line:#F3D9E4;
+  --shadow: 0 10px 30px rgba(226,78,134,.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Prompt',sans-serif;
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #FFE8D2 0%, transparent 60%),
+    radial-gradient(1000px 500px at -10% 10%, #FFE0EC 0%, transparent 55%),
+    var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+}
+h1,h2,h3{font-family:'Kanit',sans-serif; margin:0;}
+button{font-family:'Prompt',sans-serif; cursor:pointer;}
+::selection{background:var(--blush-2);}
+
+/* ---------- header ---------- */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; position:sticky; top:0; z-index:50;
+  background:rgba(255,247,240,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px;}
+.seal{
+  width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--peach-2), var(--coral) 70%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(255,122,77,.35);
+  flex:none;
+}
+.brand-name{font-family:'Kanit'; font-weight:700; font-size:20px; letter-spacing:.2px;}
+.brand-name span{color:var(--pink-deep);}
+nav.tabs{display:flex; gap:4px; background:var(--paper); padding:5px; border-radius:999px; border:1px solid var(--line); box-shadow:var(--shadow);}
+nav.tabs button{
+  border:none; background:transparent; padding:9px 16px; border-radius:999px;
+  font-size:14px; font-weight:500; color:var(--ink-soft); transition:.2s;
+}
+nav.tabs button.active{background:linear-gradient(135deg, var(--pink), var(--coral)); color:#fff; box-shadow:0 4px 12px rgba(226,78,134,.35);}
+nav.tabs button:not(.active):hover{color:var(--pink-deep); background:var(--blush);}
+
+@media (max-width:820px){
+  nav.tabs{position:fixed; bottom:12px; left:12px; right:12px; justify-content:space-around; z-index:60;}
+  nav.tabs button{padding:8px 6px; font-size:11px;}
+  .topbar{padding:12px 16px;}
+  body{padding-bottom:64px;}
+}
+
+.view{display:none; padding:20px 28px 60px;}
+.view.active{display:block;}
+main{max-width:1180px; margin:0 auto;}
+
+/* ---------- home ---------- */
+.hero{
+  display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center;
+  padding:56px 12px 30px;
+}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
+  color:var(--pink-deep); background:var(--blush); padding:6px 14px; border-radius:999px; border:1px dashed var(--pink);
+}
+.hero h1{font-size:44px; line-height:1.18; margin:16px 0 14px; font-weight:700;}
+.hero h1 em{font-style:normal; color:var(--pink-deep); position:relative;}
+.hero p{font-size:15.5px; color:var(--ink-soft); line-height:1.7; max-width:460px;}
+.hero-cta{display:flex; gap:12px; margin-top:26px;}
+.btn-primary{
+  background:linear-gradient(135deg, var(--pink), var(--coral)); color:#fff; border:none;
+  padding:14px 26px; border-radius:14px; font-weight:600; font-size:14.5px; box-shadow:0 10px 24px rgba(226,78,134,.35);
+  transition:transform .15s;
+}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-ghost{
+  background:var(--paper); color:var(--pink-deep); border:1.5px solid var(--blush-2);
+  padding:14px 22px; border-radius:14px; font-weight:600; font-size:14.5px;
+}
+.btn-ghost:hover{background:var(--blush);}
+
+.envelope{
+  position:relative; width:100%; aspect-ratio:1/.85; border-radius:22px;
+  background:linear-gradient(160deg, var(--blush) 0%, var(--peach-2) 100%);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.envelope::before{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,.5), transparent 40%);
+}
+.env-flap{
+  position:absolute; top:0; left:0; right:0; height:52%;
+  background:linear-gradient(160deg, #fff, var(--blush-2));
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.env-card{
+  position:absolute; left:12%; right:12%; bottom:10%; height:60%;
+  background:var(--paper); border-radius:14px; box-shadow:0 14px 30px rgba(74,46,59,.18);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  transform:rotate(-2deg);
+}
+.env-card .heart{font-size:30px;}
+.env-card span{font-family:'Kanit'; font-weight:600; color:var(--pink-deep); font-size:14px;}
+.tape{
+  position:absolute; width:90px; height:28px; background:rgba(255,179,124,.75);
+  border:1px dashed rgba(255,122,77,.6); top:-10px; left:24px; transform:rotate(-8deg);
+  box-shadow:0 4px 10px rgba(0,0,0,.06);
+}
+
+.section-label{
+  font-family:'Kanit'; font-weight:600; font-size:13px; color:var(--coral);
+  text-transform:uppercase; letter-spacing:1.5px; margin:50px 0 6px;
+}
+.section-title{font-size:26px; font-weight:600; margin-bottom:26px;}
+
+.feature-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+@media(max-width:980px){.feature-grid{grid-template-columns:repeat(2,1fr);} .hero{grid-template-columns:1fr;}}
+@media(max-width:560px){.feature-grid{grid-template-columns:1fr;}}
+
+.f-card{
+  position:relative; background:var(--paper); border-radius:18px; padding:24px 20px 22px;
+  border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden;
+  display:flex; flex-direction:column; gap:10px; min-height:200px;
+}
+.f-card::after{
+  content:""; position:absolute; width:64px; height:20px; top:-6px; right:18px;
+  background:rgba(255,217,232,.9); border:1px dashed var(--pink); transform:rotate(6deg);
+}
+.f-icon{
+  width:46px;height:46px;border-radius:14px; display:flex;align-items:center;justify-content:center;
+  font-size:22px; background:linear-gradient(135deg, var(--blush), var(--peach-2));
+}
+.f-card h3{font-size:17px; font-weight:600;}
+.f-card p{font-size:13px; color:var(--ink-soft); line-height:1.55; margin:0; flex:1;}
+.f-go{
+  align-self:flex-start; font-size:13px; font-weight:600; color:var(--pink-deep);
+  background:var(--blush); border:none; padding:9px 16px; border-radius:999px;
+}
+.f-go:hover{background:var(--blush-2);}
+
+footer{text-align:center; padding:34px 20px 20px; color:var(--ink-soft); font-size:12.5px;}
+
+/* ---------- shared: page header ---------- */
+.page-head{margin:6px 0 22px;}
+.page-head h2{font-size:26px; font-weight:600;}
+.page-head p{color:var(--ink-soft); font-size:13.5px; margin-top:6px;}
+
+/* ---------- upload dropzone ---------- */
+.dropzone{
+  border:2px dashed var(--blush-2); border-radius:20px; background:var(--paper);
+  padding:50px 20px; text-align:center; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.dropzone .f-icon{width:56px;height:56px;font-size:26px;}
+.dropzone h3{font-size:17px;}
+.dropzone p{color:var(--ink-soft); font-size:13px; margin:0;}
+input[type=file]{display:none;}
+
+/* ---------- editor ---------- */
+.editor-workspace{display:grid; grid-template-columns:120px 1fr; gap:16px;}
+@media(max-width:820px){.editor-workspace{grid-template-columns:1fr;}}
+.page-rail{
+  background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:10px;
+  display:flex; flex-direction:column; gap:8px; max-height:74vh; overflow-y:auto;
+}
+.rail-thumb{
+  border:2px solid transparent; border-radius:10px; overflow:hidden; cursor:pointer; position:relative;
+  background:#fff;
+}
+.rail-thumb img{width:100%; display:block;}
+.rail-thumb.active{border-color:var(--pink);}
+.rail-thumb .num{position:absolute; bottom:2px; right:4px; font-size:10px; background:rgba(74,46,59,.6); color:#fff; padding:1px 5px; border-radius:6px;}
+
+.editor-stage-wrap{display:flex; flex-direction:column; gap:12px;}
+.editor-toolbar{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:10px 12px; box-shadow:var(--shadow);
+}
+.tool-btn{
+  border:1.5px solid transparent; background:var(--cream); color:var(--ink);
+  padding:9px 13px; border-radius:11px; font-size:13px; font-weight:500; display:flex; align-items:center; gap:6px;
+}
+.tool-btn:hover{background:var(--blush);}
+.tool-btn.active{background:linear-gradient(135deg, var(--pink), var(--coral)); color:#fff;}
+.tb-sep{width:1px; align-self:stretch; background:var(--line); margin:2px 4px;}
+.tb-swatch{width:22px;height:22px;border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1.5px var(--line); cursor:pointer;}
+.tb-swatch.active{box-shadow:0 0 0 2px var(--pink-deep);}
+.tb-mini-label{font-size:11px; color:var(--ink-soft); margin-right:2px;}
+.tb-range{width:70px;}
+.spacer{flex:1;}
+.page-indicator{font-size:13px; color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
+.icon-btn{border:none; background:var(--cream); width:30px;height:30px;border-radius:9px; font-size:14px;}
+.icon-btn:hover{background:var(--blush);}
+
+.editor-stage{
+  background:repeating-conic-gradient(#f3ece6 0% 25%, #ffffff 0% 50%) 0/16px 16px;
+  border-radius:16px; border:1px solid var(--line); padding:24px; overflow:auto; max-height:74vh;
+  display:flex; justify-content:center;
+}
+.page-container{
+  position:relative; background:#fff; box-shadow:0 12px 30px rgba(74,46,59,.22); border-radius:2px; flex:none;
+}
+.page-container .page-base{position:absolute; top:0; left:0; width:100%; height:100%; user-select:none; pointer-events:none;}
+.page-container .draw-layer{position:absolute; top:0; left:0;}
+.item{
+  position:absolute; border:1.5px dashed transparent; padding:2px; cursor:move; min-width:20px; min-height:16px;
+}
+.item.selected{border-color:var(--pink);}
+.item.text-item{font-family:'Prompt',sans-serif; outline:none; white-space:pre-wrap; line-height:1.3;}
+.item img{width:100%; height:100%; display:block; pointer-events:none;}
+.item .resize-handle{
+  position:absolute; right:-6px; bottom:-6px; width:13px; height:13px; border-radius:50%;
+  background:var(--pink); border:2px solid #fff; cursor:nwse-resize; display:none;
+}
+.item.selected .resize-handle{display:block;}
+.item .del-btn{
+  position:absolute; top:-11px; right:-11px; width:20px; height:20px; border-radius:50%;
+  background:#fff; border:1.5px solid var(--pink); color:var(--pink-deep); font-size:11px; line-height:1;
+  display:none; align-items:center; justify-content:center;
+}
+.item.selected .del-btn{display:flex;}
+
+/* ---------- signature modal ---------- */
+.modal-back{position:fixed; inset:0; background:rgba(74,46,59,.45); display:none; align-items:center; justify-content:center; z-index:100;}
+.modal-back.show{display:flex;}
+.modal{background:var(--paper); border-radius:18px; padding:22px; width:min(92vw,440px); box-shadow:var(--shadow);}
+.modal h3{font-size:16px; margin-bottom:4px;}
+.modal p{font-size:12.5px; color:var(--ink-soft); margin:0 0 14px;}
+#sigCanvas{width:100%; height:180px; background:#fff; border:2px dashed var(--blush-2); border-radius:12px; touch-action:none;}
+.modal-actions{display:flex; gap:10px; margin-top:14px; justify-content:flex-end;}
+.btn-sm{padding:9px 16px; border-radius:10px; font-size:13px; font-weight:600; border:none;}
+.btn-sm.ghost{background:var(--cream); color:var(--ink-soft);}
+.btn-sm.primary{background:linear-gradient(135deg, var(--pink), var(--coral)); color:#fff;}
+
+/* ---------- convert / merge / scan cards ---------- */
+.grid-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-top:22px;}
+.res-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:10px; box-shadow:var(--shadow); text-align:center;}
+.res-card img{width:100%; border-radius:8px; border:1px solid var(--line); display:block;}
+.res-card .cap{font-size:12px; color:var(--ink-soft); margin:8px 0;}
+.res-card a{font-size:12px; font-weight:600; color:var(--pink-deep); text-decoration:none;}
+
+.list-row{
+  display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line);
+  border-radius:14px; padding:10px 14px; margin-bottom:10px; box-shadow:var(--shadow);
+}
+.list-row .lr-name{flex:1; font-size:13.5px; font-weight:500;}
+.list-row .lr-badge{font-size:11px; color:var(--ink-soft); background:var(--cream); padding:3px 9px; border-radius:999px;}
+.list-row button{border:none; background:var(--cream); width:28px;height:28px;border-radius:8px; font-size:12px;}
+.list-row button:hover{background:var(--blush);}
+
+.action-row{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap; align-items:center;}
+.hint-banner{
+  background:var(--blush); border:1px dashed var(--pink); border-radius:12px; padding:12px 16px; font-size:12.5px;
+  color:var(--pink-deep); margin-top:14px;
+}
+video#camPreview{width:100%; max-width:480px; border-radius:16px; box-shadow:var(--shadow); background:#000;}
+.cam-strip{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+.cam-thumb{position:relative; width:90px; height:120px; border-radius:10px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);}
+.cam-thumb img{width:100%; height:100%; object-fit:cover;}
+.cam-thumb button{position:absolute; top:3px; right:3px; width:20px;height:20px; border-radius:50%; background:#fff; border:1px solid var(--pink); font-size:11px;}
+
+.seo-content{
+  margin:54px 0 10px;
+  padding:30px 0 10px;
+  border-top:1px solid var(--line);
+}
+.seo-content h2{font-size:26px;font-weight:600;margin-bottom:10px;}
+.seo-content > p{max-width:850px;color:var(--ink-soft);font-size:14px;line-height:1.75;margin:0 0 22px;}
+.seo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.seo-grid article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+.seo-grid h3{font-size:16px;margin-bottom:6px;}
+.seo-grid p{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:0;}
+@media(max-width:560px){.seo-grid{grid-template-columns:1fr;}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "My Dear PDF Studio",
+  "description": "เครื่องมือ PDF ออนไลน์ฟรีสำหรับแก้ไข รวมไฟล์ PDF แปลง PDF เป็น JPG และสแกนเอกสาร",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+  },
+  "featureList": [
+    "แก้ไข PDF ออนไลน์",
+    "เพิ่มข้อความใน PDF",
+    "วาดบน PDF",
+    "เซ็นชื่อใน PDF",
+    "แปลง PDF เป็น JPG",
+    "สแกนเอกสารเป็น PDF",
+    "รวมไฟล์ PDF"
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal">💗</div>
+    <div class="brand-name">My <span>Dear</span></div>
+  </div>
+  <nav class="tabs" id="mainNav">
+    <button data-view="home" class="active">หน้าแรก</button>
+    <button data-view="editor">แก้ไข PDF</button>
+    <button data-view="convert">แปลงไฟล์</button>
+    <button data-view="scan">สแกนเอกสาร</button>
+    <button data-view="merge">รวมไฟล์</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">✉️ เครื่องมือ PDF ที่ใช้ง่ายเหมือนเขียนจดหมาย</div>
+      <h1>แก้ไข PDF ออนไลน์ฟรี<br>ด้วยความ<em>ตั้งใจ</em> ทุกหน้า</h1>
+      <p>แก้ไขไฟล์ PDF ออนไลน์ได้ฟรี เติมข้อความ วาดลายเส้น ใส่รูปทรง แปะรูปภาพ และเซ็นชื่อได้ในที่เดียว พร้อมรวม PDF แปลง PDF เป็น JPG และสแกนเอกสาร — ใช้งานผ่านเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม</p>
+      <div class="hero-cta">
+        <button class="btn-primary" data-goto="editor">เริ่มแก้ไข PDF →</button>
+        <button class="btn-ghost" data-goto="merge">รวมไฟล์ PDF</button>
+      </div>
+    </div>
+    <div class="envelope">
+      <div class="tape"></div>
+      <div class="env-flap"></div>
+      <div class="env-card"><div class="heart">💌</div><span>My Dear PDF Studio</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">เครื่องมือทั้งหมด</div>
+  <div class="section-title">เลือกสิ่งที่อยากทำวันนี้</div>
+  <div class="feature-grid">
+    <div class="f-card">
+      <div class="f-icon">✍️</div>
+      <h3>แก้ไข PDF</h3>
+      <p>เพิ่มข้อความ วาดลายเส้นด้วยมือ ใส่รูปทรง แทรกรูปภาพ และเซ็นลายเซ็นของคุณลงในเอกสารได้ทุกหน้า</p>
+      <button class="f-go" data-goto="editor">เริ่มเลย</button>
+    </div>
+    <div class="f-card">
+      <div class="f-icon">🖼️</div>
+      <h3>แปลงเป็น JPG</h3>
+      <p>แปลงทุกหน้าของไฟล์ PDF ให้เป็นรูปภาพ JPG คุณภาพสูง ดาวน์โหลดทีละหน้าหรือรวดเดียวเป็น ZIP</p>
+      <button class="f-go" data-goto="convert">เริ่มเลย</button>
+    </div>
+    <div class="f-card">
+      <div class="f-icon">📷</div>
+      <h3>สแกนเอกสาร</h3>
+      <p>ถ่ายภาพเอกสารด้วยกล้อง หรืออัปโหลดรูปที่มีอยู่ แล้วรวมเป็นไฟล์ PDF ฉบับสวยงามได้ทันที</p>
+      <button class="f-go" data-goto="scan">เริ่มเลย</button>
+    </div>
+    <div class="f-card">
+      <div class="f-icon">📎</div>
+      <h3>รวมไฟล์ PDF</h3>
+      <p>อัปโหลดหลายไฟล์ จัดเรียงลำดับตามใจ แล้วรวมเป็น PDF ไฟล์เดียวในไม่กี่คลิก</p>
+      <button class="f-go" data-goto="merge">เริ่มเลย</button>
+    </div>
+  </div>
+
+  <section class="seo-content" aria-labelledby="seo-title">
+    <div class="section-label">PDF ออนไลน์ฟรี</div>
+    <h2 id="seo-title">เครื่องมือ PDF ครบในที่เดียว</h2>
+    <p>My Dear PDF Studio เป็นเครื่องมือ PDF ออนไลน์สำหรับคนที่ต้องการจัดการเอกสารอย่างรวดเร็วผ่านเว็บเบราว์เซอร์ ไม่ว่าจะเป็นการแก้ไข PDF เพิ่มข้อความ วาดหรือเซ็นชื่อ แปลง PDF เป็น JPG สแกนเอกสาร และรวมไฟล์ PDF</p>
+    <div class="seo-grid">
+      <article>
+        <h3>แก้ไข PDF ออนไลน์</h3>
+        <p>เพิ่มข้อความ วาดลายเส้น ใส่รูปภาพ รูปทรง และลายเซ็นลงในเอกสาร PDF ได้โดยตรง</p>
+      </article>
+      <article>
+        <h3>แปลง PDF เป็น JPG</h3>
+        <p>แปลงแต่ละหน้าของ PDF เป็นภาพ JPG และดาวน์โหลดภาพหรือไฟล์ ZIP ได้</p>
+      </article>
+      <article>
+        <h3>รวมไฟล์ PDF</h3>
+        <p>เลือกไฟล์ PDF หลายไฟล์ จัดลำดับหน้า แล้วรวมเป็นเอกสาร PDF ไฟล์เดียว</p>
+      </article>
+      <article>
+        <h3>สแกนเอกสารเป็น PDF</h3>
+        <p>ใช้กล้องหรืออัปโหลดรูปเอกสาร แล้วรวมภาพหลายหน้าเป็นไฟล์ PDF</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>ทำด้วยหัวใจ 💗 — My Dear PDF Studio · ไฟล์ของคุณถูกประมวลผลในเบราว์เซอร์เท่านั้น ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์</footer>
+</section>
+
+<!-- ===================== EDITOR ===================== -->
+<section class="view" id="view-editor">
+  <div class="page-head">
+    <h2>แก้ไข PDF</h2>
+    <p>อัปโหลดไฟล์ PDF แล้วเลือกเครื่องมือด้านบนเพื่อเริ่มตกแต่งเอกสารของคุณ</p>
+  </div>
+
+  <div class="dropzone" id="editorDropzone">
+    <div class="f-icon">📄</div>
+    <h3>ลากไฟล์ PDF มาวาง หรือเลือกไฟล์</h3>
+    <p>รองรับไฟล์ .pdf เท่านั้น · ทุกอย่างประมวลผลในเครื่องของคุณ</p>
+    <button class="btn-primary" id="editorPickBtn">เลือกไฟล์ PDF</button>
+    <input type="file" id="editorFileInput" accept="application/pdf">
+  </div>
+
+  <div class="editor-workspace" id="editorWorkspace" style="display:none;">
+    <aside class="page-rail" id="pageRail"></aside>
+    <div class="editor-stage-wrap">
+      <div class="editor-toolbar">
+        <button class="tool-btn active" data-tool="select">🖐️ เลือก/ย้าย</button>
+        <button class="tool-btn" data-tool="text">🔤 ข้อความ</button>
+        <button class="tool-btn" data-tool="draw">✏️ วาด</button>
+        <button class="tool-btn" data-tool="shape">▱ รูปทรง</button>
+        <button class="tool-btn" id="imageToolBtn">🖼️ รูปภาพ</button>
+        <button class="tool-btn" id="sigToolBtn">✒️ ลายเซ็น</button>
+        <div class="tb-sep"></div>
+        <select id="shapeType" class="tool-btn" style="display:none;">
+          <option value="rect">สี่เหลี่ยม</option>
+          <option value="ellipse">วงกลม</option>
+          <option value="line">เส้นตรง</option>
+        </select>
+        <span class="tb-mini-label">สี</span>
+        <div class="tb-swatch active" style="background:#FF6FA5" data-color="#FF6FA5"></div>
+        <div class="tb-swatch" style="background:#FF7A4D" data-color="#FF7A4D"></div>
+        <div class="tb-swatch" style="background:#4A2E3B" data-color="#4A2E3B"></div>
+        <div class="tb-swatch" style="background:#5B8DEF" data-color="#5B8DEF"></div>
+        <div class="tb-swatch" style="background:#41B883" data-color="#41B883"></div>
+        <span class="tb-mini-label">ขนาด</span>
+        <input type="range" class="tb-range" id="strokeRange" min="1" max="30" value="4">
+        <div class="tb-sep"></div>
+        <button class="icon-btn" id="undoBtn" title="เลิกทำ">↩️</button>
+        <div class="spacer"></div>
+        <div class="page-indicator">
+          <button class="icon-btn" id="prevPageBtn">‹</button>
+          <span id="pageIndicatorText">หน้า 1/1</span>
+          <button class="icon-btn" id="nextPageBtn">›</button>
+        </div>
+        <button class="btn-primary" id="exportBtn" style="padding:10px 18px;">บันทึกเป็น PDF 💗</button>
+        <input type="file" id="imageFileInput" accept="image/*">
+      </div>
+      <div class="editor-stage" id="editorStage">
+        <div class="page-container" id="pageContainer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONVERT ===================== -->
+<section class="view" id="view-convert">
+  <div class="page-head">
+    <h2>แปลงไฟล์ PDF เป็น JPG</h2>
+    <p>อัปโหลด PDF แล้วรับภาพ JPG ของทุกหน้า ดาวน์โหลดทีละภาพหรือทั้งหมดพร้อมกัน</p>
+  </div>
+  <div class="dropzone" id="convertDropzone">
+    <div class="f-icon">🖼️</div>
+    <h3>ลากไฟล์ PDF มาวาง หรือเลือกไฟล์</h3>
+    <p>รองรับไฟล์ .pdf เท่านั้น</p>
+    <button class="btn-primary" id="convertPickBtn">เลือกไฟล์ PDF</button>
+    <input type="file" id="convertFileInput" accept="application/pdf">
+  </div>
+  <div id="convertStatus" class="hint-banner" style="display:none;"></div>
+  <div class="action-row" id="convertActions" style="display:none;">
+    <button class="btn-primary" id="downloadZipBtn">ดาวน์โหลดทั้งหมด (.zip)</button>
+    <button class="btn-ghost" id="convertResetBtn">แปลงไฟล์ใหม่</button>
+  </div>
+  <div class="grid-cards" id="convertGrid"></div>
+</section>
+
+<!-- ===================== SCAN ===================== -->
+<section class="view" id="view-scan">
+  <div class="page-head">
+    <h2>สแกนเอกสาร</h2>
+    <p>ถ่ายภาพด้วยกล้องหรืออัปโหลดรูปเอกสาร แล้วรวมเป็นไฟล์ PDF ฉบับเดียว</p>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;">
+    <div style="flex:1; min-width:280px;">
+      <video id="camPreview" autoplay playsinline muted></video>
+      <div class="action-row" style="margin-top:12px;">
+        <button class="btn-primary" id="camStartBtn">📷 เปิดกล้อง</button>
+        <button class="btn-ghost" id="camShotBtn" style="display:none;">ถ่ายภาพ</button>
+        <button class="btn-ghost" id="scanUploadBtn">หรืออัปโหลดรูปภาพ</button>
+        <input type="file" id="scanFileInput" accept="image/*" multiple>
+      </div>
+      <div id="camHint" class="hint-banner" style="display:none;"></div>
+    </div>
+    <div style="flex:1; min-width:260px;">
+      <h3 style="font-size:15px; margin-bottom:10px;">หน้าที่สแกนแล้ว (<span id="scanCount">0</span>)</h3>
+      <div class="cam-strip" id="scanStrip"></div>
+      <div class="action-row">
+        <button class="btn-primary" id="scanBuildBtn">สร้างไฟล์ PDF 💗</button>
+        <button class="btn-ghost" id="scanClearBtn">ล้างทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MERGE ===================== -->
+<section class="view" id="view-merge">
+  <div class="page-head">
+    <h2>รวมไฟล์ PDF</h2>
+    <p>อัปโหลดหลายไฟล์ จัดลำดับตามที่ต้องการ แล้วรวมเป็นไฟล์เดียว</p>
+  </div>
+  <div class="dropzone" id="mergeDropzone">
+    <div class="f-icon">📎</div>
+    <h3>เลือกไฟล์ PDF หลายไฟล์</h3>
+    <p>สามารถเลือกพร้อมกันได้ทีเดียวหลายไฟล์</p>
+    <button class="btn-primary" id="mergePickBtn">เลือกไฟล์ PDF</button>
+    <input type="file" id="mergeFileInput" accept="application/pdf" multiple>
+  </div>
+  <div id="mergeList" style="margin-top:20px;"></div>
+  <div class="action-row" id="mergeActions" style="display:none;">
+    <button class="btn-primary" id="mergeBuildBtn">รวมไฟล์ PDF 💗</button>
+    <button class="btn-ghost" id="mergeResetBtn">เริ่มใหม่</button>
+  </div>
+</section>
+
+</main>
+
+<!-- signature modal -->
+<div class="modal-back" id="sigModalBack">
+  <div class="modal">
+    <h3>✒️ วาดลายเซ็นของคุณ</h3>
+    <p>ใช้เมาส์หรือนิ้ววาดลายเซ็นในกรอบด้านล่าง</p>
+    <canvas id="sigCanvas"></canvas>
+    <div class="modal-actions">
+      <button class="btn-sm ghost" id="sigClearBtn">ล้าง</button>
+      <button class="btn-sm ghost" id="sigCancelBtn">ยกเลิก</button>
+      <button class="btn-sm primary" id="sigUseBtn">ใช้ลายเซ็นนี้</button>
+    </div>
+  </div>
+</div>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+const { PDFDocument } = PDFLib;
+
+/* ---------------- navigation ---------------- */
+document.querySelectorAll('#mainNav button').forEach(b=>{
+  b.addEventListener('click', ()=> gotoView(b.dataset.view));
+});
+document.querySelectorAll('[data-goto]').forEach(b=>{
+  b.addEventListener('click', ()=> gotoView(b.dataset.goto));
+});
+function gotoView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------- helpers ---------------- */
+function uid(){ return 'id'+Math.random().toString(36).slice(2,10); }
+function readAsArrayBuffer(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsArrayBuffer(file); }); }
+function readAsDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
+function dataURLToBytes(dataURL){
+  const base64 = dataURL.split(',')[1];
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  return bytes;
+}
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
+/* =========================================================
+   EDITOR
+   ========================================================= */
+let pdfBytesOriginal = null;
+let pdfDocJS = null;
+let numPages = 0;
+let currentPage = 1;
+let pageState = {};      // { [n]: {pdfW,pdfH,cssW,cssH,scale,pageImgDataURL,drawDataURL,hasDrawing,items:[]} }
+let activeTool = 'select';
+let currentColor = '#FF6FA5';
+let currentStrokeWidth = 4;
+let currentShapeType = 'rect';
+let selectedItemId = null;
+let undoStacks = {}; // per page array of snapshots
+
+const editorDropzone = document.getElementById('editorDropzone');
+const editorFileInput = document.getElementById('editorFileInput');
+document.getElementById('editorPickBtn').addEventListener('click', ()=>editorFileInput.click());
+editorFileInput.addEventListener('change', e=>{ if(e.target.files[0]) loadPdfIntoEditor(e.target.files[0]); });
+['dragover','drop'].forEach(evt=>editorDropzone.addEventListener(evt, e=>e.preventDefault()));
+editorDropzone.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f && f.type==='application/pdf') loadPdfIntoEditor(f); });
+
+async function loadPdfIntoEditor(file){
+  const buf = await readAsArrayBuffer(file);
+  pdfBytesOriginal = buf.slice(0);
+  const loadingTask = pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))});
+  pdfDocJS = await loadingTask.promise;
+  numPages = pdfDocJS.numPages;
+  pageState = {}; undoStacks = {}; currentPage = 1; selectedItemId=null;
+  document.getElementById('editorDropzone').style.display='none';
+  document.getElementById('editorWorkspace').style.display='grid';
+  await buildPageRail();
+  await showPage(1);
+}
+
+async function buildPageRail(){
+  const rail = document.getElementById('pageRail');
+  rail.innerHTML='';
+  for(let n=1;n<=numPages;n++){
+    const wrap = document.createElement('div');
+    wrap.className='rail-thumb'+(n===currentPage?' active':'');
+    wrap.dataset.page=n;
+    wrap.innerHTML = `<div class="num">${n}</div>`;
+    rail.appendChild(wrap);
+    wrap.addEventListener('click', ()=> showPage(n));
+    const page = await pdfDocJS.getPage(n);
+    const vp = page.getViewport({scale: 140/page.getViewport({scale:1}).width});
+    const c = document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    const img = document.createElement('img'); img.src = c.toDataURL('image/jpeg',.75);
+    wrap.prepend(img);
+  }
+}
+
+function saveCurrentPageState(){
+  const st = pageState[currentPage];
+  if(!st) return;
+  const drawCanvas = document.querySelector('#pageContainer .draw-layer');
+  if(drawCanvas && st.hasDrawing){ st.drawDataURL = drawCanvas.toDataURL('image/png'); }
+}
+
+async function showPage(n){
+  saveCurrentPageState();
+  currentPage = n;
+  document.querySelectorAll('.rail-thumb').forEach(t=>t.classList.toggle('active', +t.dataset.page===n));
+  document.getElementById('pageIndicatorText').textContent = `หน้า ${n}/${numPages}`;
+  selectedItemId = null;
+
+  if(!pageState[n]){
+    const page = await pdfDocJS.getPage(n);
+    const unscaled = page.getViewport({scale:1});
+    const targetW = Math.min(820, unscaled.width);
+    const scale = targetW/unscaled.width;
+    const vp = page.getViewport({scale});
+    const c = document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    pageState[n] = {
+      pdfW:unscaled.width, pdfH:unscaled.height,
+      cssW:vp.width, cssH:vp.height, scale,
+      pageImgDataURL:c.toDataURL('image/jpeg',.9),
+      drawDataURL:null, hasDrawing:false, items:[]
+    };
+    undoStacks[n]=[];
+  }
+  renderPageContainer();
+}
+
+function renderPageContainer(){
+  const st = pageState[currentPage];
+  const cont = document.getElementById('pageContainer');
+  cont.innerHTML='';
+  cont.style.width = st.cssW+'px';
+  cont.style.height = st.cssH+'px';
+
+  const img = document.createElement('img');
+  img.className='page-base'; img.src=st.pageImgDataURL;
+  cont.appendChild(img);
+
+  const draw = document.createElement('canvas');
+  draw.className='draw-layer'; draw.width=st.cssW; draw.height=st.cssH;
+  draw.style.width=st.cssW+'px'; draw.style.height=st.cssH+'px';
+  cont.appendChild(draw);
+  if(st.drawDataURL){
+    const dImg = new Image();
+    dImg.onload = ()=> draw.getContext('2d').drawImage(dImg,0,0);
+    dImg.src = st.drawDataURL;
+  }
+
+  st.items.forEach(item=> cont.appendChild(buildItemEl(item)));
+  attachStageEvents();
+}
+
+function pushUndo(){
+  const st = pageState[currentPage];
+  const drawCanvas = document.querySelector('#pageContainer .draw-layer');
+  const snap = {
+    drawDataURL: drawCanvas ? drawCanvas.toDataURL('image/png') : st.drawDataURL,
+    hasDrawing: st.hasDrawing,
+    items: JSON.parse(JSON.stringify(st.items))
+  };
+  if(!undoStacks[currentPage]) undoStacks[currentPage]=[];
+  undoStacks[currentPage].push(snap);
+  if(undoStacks[currentPage].length>25) undoStacks[currentPage].shift();
+}
+document.getElementById('undoBtn').addEventListener('click', ()=>{
+  const stack = undoStacks[currentPage];
+  if(!stack || !stack.length) return;
+  const snap = stack.pop();
+  const st = pageState[currentPage];
+  st.drawDataURL = snap.drawDataURL; st.hasDrawing = snap.hasDrawing; st.items = snap.items;
+  renderPageContainer();
+});
+
+/* ---- item (text/image/signature) element ---- */
+function buildItemEl(item){
+  const el = document.createElement('div');
+  el.className = 'item'+(item.type==='text'?' text-item':'');
+  el.dataset.id = item.id;
+  el.style.left = item.x+'px'; el.style.top = item.y+'px';
+  el.style.width = item.w+'px'; el.style.height = item.h+'px';
+
+  if(item.type==='text'){
+    el.contentEditable = 'true';
+    el.style.fontSize = item.fontSize+'px';
+    el.style.color = item.color;
+    el.textContent = item.text;
+    el.addEventListener('input', ()=>{ item.text = el.textContent; });
+    el.addEventListener('pointerdown', e=> e.stopPropagation());
+  } else {
+    const img = document.createElement('img'); img.src = item.src;
+    el.appendChild(img);
+  }
+  const del = document.createElement('div'); del.className='del-btn'; del.textContent='×';
+  del.addEventListener('pointerdown', e=>{
+    e.stopPropagation(); pushUndo();
+    const st = pageState[currentPage];
+    st.items = st.items.filter(i=>i.id!==item.id);
+    renderPageContainer();
+  });
+  el.appendChild(del);
+  const rh = document.createElement('div'); rh.className='resize-handle';
+  el.appendChild(rh);
+
+  el.addEventListener('pointerdown', e=>{
+    if(activeTool!=='select') return;
+    e.stopPropagation();
+    selectItem(item.id);
+    if(e.target===rh){ startResize(e, item, el); } else { startDrag(e, item, el); }
+  });
+  if(item.id===selectedItemId) el.classList.add('selected');
+  return el;
+}
+function selectItem(id){
+  selectedItemId = id;
+  document.querySelectorAll('.item').forEach(el=> el.classList.toggle('selected', el.dataset.id===id));
+}
+function startDrag(e, item, el){
+  pushUndo();
+  const startX=e.clientX, startY=e.clientY, ox=item.x, oy=item.y;
+  function move(ev){
+    item.x = ox + (ev.clientX-startX); item.y = oy + (ev.clientY-startY);
+    el.style.left=item.x+'px'; el.style.top=item.y+'px';
+  }
+  function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); }
+  window.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+}
+function startResize(e, item, el){
+  pushUndo();
+  const startX=e.clientX, startY=e.clientY, ow=item.w, oh=item.h;
+  function move(ev){
+    item.w = Math.max(16, ow+(ev.clientX-startX));
+    item.h = Math.max(14, oh+(ev.clientY-startY));
+    el.style.width=item.w+'px'; el.style.height=item.h+'px';
+    if(item.type==='text') el.style.fontSize = item.fontSize+'px';
+  }
+  function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); }
+  window.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+}
+
+/* ---- toolbar: tool selection ---- */
+document.querySelectorAll('.tool-btn[data-tool]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    activeTool = btn.dataset.tool;
+    document.querySelectorAll('.tool-btn[data-tool]').forEach(b=>b.classList.toggle('active', b===btn));
+    document.getElementById('shapeType').style.display = activeTool==='shape' ? 'inline-block' : 'none';
+    selectedItemId=null;
+    document.querySelectorAll('.item').forEach(el=>el.classList.remove('selected'));
+  });
+});
+document.getElementById('shapeType').addEventListener('change', e=> currentShapeType = e.target.value);
+document.querySelectorAll('.tb-swatch').forEach(s=>{
+  s.addEventListener('click', ()=>{
+    currentColor = s.dataset.color;
+    document.querySelectorAll('.tb-swatch').forEach(x=>x.classList.remove('active'));
+    s.classList.add('active');
+    if(selectedItemId){
+      const st=pageState[currentPage];
+      const item = st.items.find(i=>i.id===selectedItemId);
+      if(item && item.type==='text'){ item.color=currentColor; renderPageContainer(); }
+    }
+  });
+});
+document.getElementById('strokeRange').addEventListener('input', e=>{
+  currentStrokeWidth = +e.target.value;
+  if(selectedItemId){
+    const st=pageState[currentPage];
+    const item = st.items.find(i=>i.id===selectedItemId);
+    if(item && item.type==='text'){ item.fontSize = 10+currentStrokeWidth*1.4; renderPageContainer(); }
+  }
+});
+
+/* ---- image tool ---- */
+document.getElementById('imageToolBtn').addEventListener('click', ()=> document.getElementById('imageFileInput').click());
+document.getElementById('imageFileInput').addEventListener('change', async e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const dataURL = await readAsDataURL(file);
+  const img = new Image();
+  img.onload = ()=>{
+    const st = pageState[currentPage];
+    pushUndo();
+    const maxW = st.cssW*0.4;
+    const ratio = Math.min(1, maxW/img.width);
+    const w = img.width*ratio, h = img.height*ratio;
+    const item = { id:uid(), type:'image', x:(st.cssW-w)/2, y:(st.cssH-h)/2, w, h, src:dataURL };
+    st.items.push(item);
+    renderPageContainer();
+    activeToolSwitchToSelect();
+    selectItem(item.id);
+  };
+  img.src = dataURL;
+  e.target.value='';
+});
+function activeToolSwitchToSelect(){
+  activeTool='select';
+  document.querySelectorAll('.tool-btn[data-tool]').forEach(b=>b.classList.toggle('active', b.dataset.tool==='select'));
+  document.getElementById('shapeType').style.display='none';
+}
+
+/* ---- signature tool ---- */
+const sigModalBack = document.getElementById('sigModalBack');
+const sigCanvas = document.getElementById('sigCanvas');
+let sigCtx, sigDrawing=false;
+document.getElementById('sigToolBtn').addEventListener('click', ()=>{
+  sigModalBack.classList.add('show');
+  requestAnimationFrame(()=>{
+    sigCanvas.width = sigCanvas.clientWidth*2; sigCanvas.height = sigCanvas.clientHeight*2;
+    sigCtx = sigCanvas.getContext('2d');
+    sigCtx.scale(2,2); sigCtx.lineCap='round'; sigCtx.lineJoin='round';
+    sigCtx.strokeStyle='#4A2E3B'; sigCtx.lineWidth=3;
+  });
+});
+function sigPos(e){ const r=sigCanvas.getBoundingClientRect(); return {x:(e.clientX-r.left), y:(e.clientY-r.top)}; }
+sigCanvas.addEventListener('pointerdown', e=>{ sigDrawing=true; const p=sigPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x,p.y); });
+sigCanvas.addEventListener('pointermove', e=>{ if(!sigDrawing) return; const p=sigPos(e); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); });
+window.addEventListener('pointerup', ()=> sigDrawing=false);
+document.getElementById('sigClearBtn').addEventListener('click', ()=> sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height));
+document.getElementById('sigCancelBtn').addEventListener('click', ()=> sigModalBack.classList.remove('show'));
+document.getElementById('sigUseBtn').addEventListener('click', ()=>{
+  const dataURL = sigCanvas.toDataURL('image/png');
+  sigModalBack.classList.remove('show');
+  const st = pageState[currentPage];
+  pushUndo();
+  const w = st.cssW*0.32, h = w*(sigCanvas.height/sigCanvas.width);
+  const item = { id:uid(), type:'signature', x:(st.cssW-w)/2, y:(st.cssH-h)/2, w, h, src:dataURL };
+  st.items.push(item);
+  renderPageContainer();
+  activeToolSwitchToSelect();
+  selectItem(item.id);
+});
+
+/* ---- draw / shape / text on stage ---- */
+function attachStageEvents(){
+  const cont = document.getElementById('pageContainer');
+  cont.onpointerdown = onStageDown;
+}
+function stagePos(e){
+  const cont = document.getElementById('pageContainer');
+  const r = cont.getBoundingClientRect();
+  return { x: e.clientX-r.left, y: e.clientY-r.top };
+}
+function onStageDown(e){
+  if(e.target.closest('.item')) return;
+  const st = pageState[currentPage];
+  const drawCanvas = document.querySelector('#pageContainer .draw-layer');
+  const ctx = drawCanvas.getContext('2d');
+
+  if(activeTool==='select'){
+    selectedItemId=null;
+    document.querySelectorAll('.item').forEach(el=>el.classList.remove('selected'));
+    return;
+  }
+  if(activeTool==='text'){
+    pushUndo();
+    const p = stagePos(e);
+    const item = { id:uid(), type:'text', x:p.x, y:p.y, w:180, h:40, text:'พิมพ์ข้อความที่นี่', fontSize:10+currentStrokeWidth*1.4, color:currentColor };
+    st.items.push(item);
+    renderPageContainer();
+    const el = document.querySelector(`.item[data-id="${item.id}"]`);
+    selectItem(item.id);
+    setTimeout(()=>{ el.focus(); document.execCommand('selectAll',false,null); }, 30);
+    return;
+  }
+  if(activeTool==='draw'){
+    pushUndo();
+    st.hasDrawing = true;
+    const start = stagePos(e);
+    ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=currentColor; ctx.lineWidth=currentStrokeWidth;
+    ctx.beginPath(); ctx.moveTo(start.x,start.y);
+    function move(ev){ const p=stagePos(ev); ctx.lineTo(p.x,p.y); ctx.stroke(); }
+    function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); }
+    window.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+    return;
+  }
+  if(activeTool==='shape'){
+    pushUndo();
+    st.hasDrawing = true;
+    const start = stagePos(e);
+    const snapshot = ctx.getImageData(0,0,drawCanvas.width,drawCanvas.height);
+    function move(ev){
+      const p = stagePos(ev);
+      ctx.putImageData(snapshot,0,0);
+      ctx.strokeStyle=currentColor; ctx.lineWidth=currentStrokeWidth;
+      ctx.beginPath();
+      if(currentShapeType==='rect'){
+        ctx.strokeRect(Math.min(start.x,p.x), Math.min(start.y,p.y), Math.abs(p.x-start.x), Math.abs(p.y-start.y));
+      } else if(currentShapeType==='ellipse'){
+        const cx=(start.x+p.x)/2, cy=(start.y+p.y)/2, rx=Math.abs(p.x-start.x)/2, ry=Math.abs(p.y-start.y)/2;
+        ctx.ellipse(cx,cy,rx||1,ry||1,0,0,Math.PI*2); ctx.stroke();
+      } else {
+        ctx.moveTo(start.x,start.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+      }
+    }
+    function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); }
+    window.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+    return;
+  }
+}
+
+/* ---- page nav ---- */
+document.getElementById('prevPageBtn').addEventListener('click', ()=>{ if(currentPage>1) showPage(currentPage-1); });
+document.getElementById('nextPageBtn').addEventListener('click', ()=>{ if(currentPage<numPages) showPage(currentPage+1); });
+
+/* ---- export ---- */
+document.getElementById('exportBtn').addEventListener('click', exportPdf);
+function renderTextItemToDataURL(item){
+  const factor=3;
+  const c = document.createElement('canvas');
+  c.width = Math.max(10,item.w*factor); c.height = Math.max(10,item.h*factor);
+  const ctx = c.getContext('2d');
+  ctx.font = `500 ${item.fontSize*factor}px Prompt, sans-serif`;
+  ctx.fillStyle = item.color; ctx.textBaseline='top';
+  const lines = (item.text||'').split('\n');
+  const lh = item.fontSize*factor*1.35;
+  lines.forEach((line,i)=> ctx.fillText(line, 2*factor, 2*factor+i*lh));
+  return c.toDataURL('image/png');
+}
+async function exportPdf(){
+  if(!pdfBytesOriginal) return;
+  saveCurrentPageState();
+  try{ await document.fonts.load('16px Prompt'); }catch(e){}
+  const exportBtn = document.getElementById('exportBtn');
+  exportBtn.textContent='กำลังบันทึก...'; exportBtn.disabled=true;
+  try{
+    const doc = await PDFDocument.load(pdfBytesOriginal);
+    const pages = doc.getPages();
+    for(const [numStr, st] of Object.entries(pageState)){
+      const n = +numStr; const page = pages[n-1]; if(!page) continue;
+      const {width:pdfW, height:pdfH} = page.getSize();
+      const scaleX = pdfW/st.cssW, scaleY = pdfH/st.cssH;
+
+      if(st.hasDrawing && st.drawDataURL){
+        const bytes = dataURLToBytes(st.drawDataURL);
+        const img = await doc.embedPng(bytes);
+        page.drawImage(img, {x:0,y:0,width:pdfW,height:pdfH});
+      }
+      for(const item of st.items){
+        let dataURL;
+        if(item.type==='text') dataURL = renderTextItemToDataURL(item);
+        else dataURL = item.src;
+        const bytes = dataURLToBytes(dataURL);
+        const isPng = dataURL.startsWith('data:image/png');
+        const img = isPng ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+        const w = item.w*scaleX, h = item.h*scaleY;
+        const x = item.x*scaleX, y = pdfH - (item.y*scaleY) - h;
+        page.drawImage(img, {x,y,width:w,height:h});
+      }
+    }
+    const bytes = await doc.save();
+    downloadBlob(new Blob([bytes],{type:'application/pdf'}), 'my-dear-edited.pdf');
+  }catch(err){
+    alert('เกิดข้อผิดพลาดระหว่างบันทึกไฟล์ กรุณาลองใหม่อีกครั้ง');
+    console.error(err);
+  }
+  exportBtn.textContent='บันทึกเป็น PDF 💗'; exportBtn.disabled=false;
+}
+
+/* =========================================================
+   CONVERT (PDF -> JPG)
+   ========================================================= */
+const convertDropzone = document.getElementById('convertDropzone');
+const convertFileInput = document.getElementById('convertFileInput');
+document.getElementById('convertPickBtn').addEventListener('click', ()=>convertFileInput.click());
+convertFileInput.addEventListener('change', e=>{ if(e.target.files[0]) convertPdfToJpg(e.target.files[0]); });
+['dragover','drop'].forEach(evt=>convertDropzone.addEventListener(evt, e=>e.preventDefault()));
+convertDropzone.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f && f.type==='application/pdf') convertPdfToJpg(f); });
+document.getElementById('convertResetBtn').addEventListener('click', ()=>{
+  document.getElementById('convertGrid').innerHTML='';
+  document.getElementById('convertActions').style.display='none';
+  document.getElementById('convertStatus').style.display='none';
+  convertDropzone.style.display='flex';
+});
+
+let convertedImages = [];
+async function convertPdfToJpg(file){
+  convertDropzone.style.display='none';
+  const status = document.getElementById('convertStatus');
+  status.style.display='block'; status.textContent='กำลังแปลงไฟล์ กรุณารอสักครู่...';
+  const grid = document.getElementById('convertGrid'); grid.innerHTML='';
+  convertedImages=[];
+  const buf = await readAsArrayBuffer(file);
+  const doc = await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
+  for(let n=1;n<=doc.numPages;n++){
+    const page = await doc.getPage(n);
+    const vp = page.getViewport({scale:2});
+    const c = document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    const blob = await new Promise(res=> c.toBlob(res, 'image/jpeg', 0.92));
+    const url = URL.createObjectURL(blob);
+    convertedImages.push({name:`page-${n}.jpg`, blob});
+    const card = document.createElement('div'); card.className='res-card';
+    card.innerHTML = `<img src="${url}"><div class="cap">หน้า ${n}</div><a href="${url}" download="page-${n}.jpg">ดาวน์โหลด</a>`;
+    grid.appendChild(card);
+  }
+  status.textContent = `แปลงเสร็จแล้ว ${doc.numPages} หน้า 🎉`;
+  document.getElementById('convertActions').style.display='flex';
+}
+document.getElementById('downloadZipBtn').addEventListener('click', async ()=>{
+  const zip = new JSZip();
+  convertedImages.forEach(f=> zip.file(f.name, f.blob));
+  const content = await zip.generateAsync({type:'blob'});
+  downloadBlob(content, 'my-dear-pages.zip');
+});
+
+/* =========================================================
+   SCAN
+   ========================================================= */
+let camStream = null;
+let scannedPages = []; // {blob, url}
+document.getElementById('camStartBtn').addEventListener('click', async ()=>{
+  const hint = document.getElementById('camHint');
+  try{
+    camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    document.getElementById('camPreview').srcObject = camStream;
+    document.getElementById('camShotBtn').style.display='inline-block';
+    document.getElementById('camStartBtn').style.display='none';
+    hint.style.display='none';
+  }catch(err){
+    hint.style.display='block';
+    hint.textContent='ไม่สามารถเข้าถึงกล้องได้ (อาจไม่อนุญาต หรืออุปกรณ์ไม่มีกล้อง) — กรุณาใช้ปุ่ม "อัปโหลดรูปภาพ" แทน';
+  }
+});
+document.getElementById('camShotBtn').addEventListener('click', ()=>{
+  const video = document.getElementById('camPreview');
+  const c = document.createElement('canvas'); c.width=video.videoWidth; c.height=video.videoHeight;
+  c.getContext('2d').drawImage(video,0,0);
+  c.toBlob(blob=>{ addScannedPage(blob); }, 'image/jpeg', 0.92);
+});
+document.getElementById('scanUploadBtn').addEventListener('click', ()=> document.getElementById('scanFileInput').click());
+document.getElementById('scanFileInput').addEventListener('change', e=>{
+  [...e.target.files].forEach(f=> addScannedPage(f));
+  e.target.value='';
+});
+function addScannedPage(blob){
+  const url = URL.createObjectURL(blob);
+  scannedPages.push({blob,url});
+  renderScanStrip();
+}
+function renderScanStrip(){
+  const strip = document.getElementById('scanStrip'); strip.innerHTML='';
+  scannedPages.forEach((p,idx)=>{
+    const t = document.createElement('div'); t.className='cam-thumb';
+    t.innerHTML = `<img src="${p.url}"><button data-idx="${idx}">×</button>`;
+    strip.appendChild(t);
+  });
+  strip.querySelectorAll('button').forEach(b=> b.addEventListener('click', ()=>{
+    scannedPages.splice(+b.dataset.idx,1); renderScanStrip();
+  }));
+  document.getElementById('scanCount').textContent = scannedPages.length;
+}
+document.getElementById('scanClearBtn').addEventListener('click', ()=>{ scannedPages=[]; renderScanStrip(); });
+document.getElementById('scanBuildBtn').addEventListener('click', async ()=>{
+  if(!scannedPages.length){ alert('กรุณาถ่ายภาพหรืออัปโหลดเอกสารอย่างน้อย 1 หน้าก่อน'); return; }
+  const doc = await PDFDocument.create();
+  for(const p of scannedPages){
+    const bytes = new Uint8Array(await p.blob.arrayBuffer());
+    let img;
+    try{ img = await doc.embedJpg(bytes); } catch(e){ img = await doc.embedPng(bytes); }
+    const targetW = 595; // approx A4 width in points
+    const targetH = targetW * (img.height/img.width);
+    const page = doc.addPage([targetW, targetH]);
+    page.drawImage(img, {x:0,y:0,width:targetW,height:targetH});
+  }
+  const bytes = await doc.save();
+  downloadBlob(new Blob([bytes],{type:'application/pdf'}), 'my-dear-scan.pdf');
+});
+
+/* =========================================================
+   MERGE
+   ========================================================= */
+let mergeFiles = []; // {name, bytes}
+const mergeDropzone = document.getElementById('mergeDropzone');
+const mergeFileInput = document.getElementById('mergeFileInput');
+document.getElementById('mergePickBtn').addEventListener('click', ()=> mergeFileInput.click());
+mergeFileInput.addEventListener('change', e=> addMergeFiles([...e.target.files]));
+['dragover','drop'].forEach(evt=>mergeDropzone.addEventListener(evt, e=>e.preventDefault()));
+mergeDropzone.addEventListener('drop', e=> addMergeFiles([...e.dataTransfer.files].filter(f=>f.type==='application/pdf')));
+
+async function addMergeFiles(files){
+  for(const f of files){
+    const buf = await readAsArrayBuffer(f);
+    mergeFiles.push({name:f.name, bytes:buf});
+  }
+  renderMergeList();
+}
+function renderMergeList(){
+  const list = document.getElementById('mergeList'); list.innerHTML='';
+  mergeFiles.forEach((f,idx)=>{
+    const row = document.createElement('div'); row.className='list-row';
+    row.innerHTML = `
+      <span class="lr-badge">${idx+1}</span>
+      <div class="lr-name">${f.name}</div>
+      <button data-act="up" data-idx="${idx}" title="เลื่อนขึ้น">↑</button>
+      <button data-act="down" data-idx="${idx}" title="เลื่อนลง">↓</button>
+      <button data-act="del" data-idx="${idx}" title="ลบ">×</button>`;
+    list.appendChild(row);
+  });
+  list.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const i = +b.dataset.idx, act=b.dataset.act;
+      if(act==='up' && i>0){ [mergeFiles[i-1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i-1]]; }
+      if(act==='down' && i<mergeFiles.length-1){ [mergeFiles[i+1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i+1]]; }
+      if(act==='del'){ mergeFiles.splice(i,1); }
+      renderMergeList();
+    });
+  });
+  document.getElementById('mergeActions').style.display = mergeFiles.length ? 'flex' : 'none';
+}
+document.getElementById('mergeResetBtn').addEventListener('click', ()=>{ mergeFiles=[]; renderMergeList(); });
+document.getElementById('mergeBuildBtn').addEventListener('click', async ()=>{
+  if(mergeFiles.length<2){ alert('กรุณาเลือกไฟล์ PDF อย่างน้อย 2 ไฟล์เพื่อรวม'); return; }
+  const outDoc = await PDFDocument.create();
+  for(const f of mergeFiles){
+    const src = await PDFDocument.load(f.bytes);
+    const copied = await outDoc.copyPages(src, src.getPageIndices());
+    copied.forEach(p=> outDoc.addPage(p));
+  }
+  const bytes = await outDoc.save();
+  downloadBlob(new Blob([bytes],{type:'application/pdf'}), 'my-dear-merged.pdf');
+});
+</script>
+</body>
+</html>
