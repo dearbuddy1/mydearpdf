@@ -149,7 +149,7 @@ main{max-width:1180px; margin:0 auto;}
 }
 .section-title{font-size:26px; font-weight:600; margin-bottom:26px;}
 
-.feature-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+.feature-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px;}
 @media(max-width:980px){.feature-grid{grid-template-columns:repeat(2,1fr);} .hero{grid-template-columns:1fr;}}
 @media(max-width:560px){.feature-grid{grid-template-columns:1fr;}}
 
@@ -294,46 +294,7 @@ video#camPreview{width:100%; max-width:480px; border-radius:16px; box-shadow:var
 .cam-thumb{position:relative; width:90px; height:120px; border-radius:10px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);}
 .cam-thumb img{width:100%; height:100%; object-fit:cover;}
 .cam-thumb button{position:absolute; top:3px; right:3px; width:20px;height:20px; border-radius:50%; background:#fff; border:1px solid var(--pink); font-size:11px;}
-
-.seo-content{
-  margin:54px 0 10px;
-  padding:30px 0 10px;
-  border-top:1px solid var(--line);
-}
-.seo-content h2{font-size:26px;font-weight:600;margin-bottom:10px;}
-.seo-content > p{max-width:850px;color:var(--ink-soft);font-size:14px;line-height:1.75;margin:0 0 22px;}
-.seo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-.seo-grid article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
-.seo-grid h3{font-size:16px;margin-bottom:6px;}
-.seo-grid p{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:0;}
-@media(max-width:560px){.seo-grid{grid-template-columns:1fr;}}
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "My Dear PDF Studio",
-  "description": "เครื่องมือ PDF ออนไลน์ฟรีสำหรับแก้ไข รวมไฟล์ PDF แปลง PDF เป็น JPG และสแกนเอกสาร",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web Browser",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "THB"
-  },
-  "featureList": [
-    "แก้ไข PDF ออนไลน์",
-    "เพิ่มข้อความใน PDF",
-    "วาดบน PDF",
-    "เซ็นชื่อใน PDF",
-    "แปลง PDF เป็น JPG",
-    "สแกนเอกสารเป็น PDF",
-    "รวมไฟล์ PDF"
-  ]
-}
-</script>
 </head>
 <body>
 
@@ -348,6 +309,7 @@ video#camPreview{width:100%; max-width:480px; border-radius:16px; box-shadow:var
     <button data-view="convert">แปลงไฟล์</button>
     <button data-view="scan">สแกนเอกสาร</button>
     <button data-view="merge">รวมไฟล์</button>
+    <button data-view="resize">ปรับขนาดรูป</button>
   </nav>
 </header>
 
@@ -358,8 +320,8 @@ video#camPreview{width:100%; max-width:480px; border-radius:16px; box-shadow:var
   <div class="hero">
     <div>
       <div class="hero-eyebrow">✉️ เครื่องมือ PDF ที่ใช้ง่ายเหมือนเขียนจดหมาย</div>
-      <h1>แก้ไข PDF ออนไลน์ฟรี<br>ด้วยความ<em>ตั้งใจ</em> ทุกหน้า</h1>
-      <p>แก้ไขไฟล์ PDF ออนไลน์ได้ฟรี เติมข้อความ วาดลายเส้น ใส่รูปทรง แปะรูปภาพ และเซ็นชื่อได้ในที่เดียว พร้อมรวม PDF แปลง PDF เป็น JPG และสแกนเอกสาร — ใช้งานผ่านเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม</p>
+      <h1>แก้ไขไฟล์ PDF<br>ด้วยความ<em>ตั้งใจ</em> ทุกหน้า</h1>
+      <p>เติมข้อความ วาดลายเส้น ใส่รูปทรง แปะรูปภาพ และเซ็นชื่อได้ในที่เดียว พร้อมแปลงไฟล์ สแกนเอกสาร และรวม PDF — ทำได้จบในเว็บเดียว ไม่ต้องติดตั้งอะไรเลย</p>
       <div class="hero-cta">
         <button class="btn-primary" data-goto="editor">เริ่มแก้ไข PDF →</button>
         <button class="btn-ghost" data-goto="merge">รวมไฟล์ PDF</button>
@@ -399,31 +361,13 @@ video#camPreview{width:100%; max-width:480px; border-radius:16px; box-shadow:var
       <p>อัปโหลดหลายไฟล์ จัดเรียงลำดับตามใจ แล้วรวมเป็น PDF ไฟล์เดียวในไม่กี่คลิก</p>
       <button class="f-go" data-goto="merge">เริ่มเลย</button>
     </div>
-  </div>
-
-  <section class="seo-content" aria-labelledby="seo-title">
-    <div class="section-label">PDF ออนไลน์ฟรี</div>
-    <h2 id="seo-title">เครื่องมือ PDF ครบในที่เดียว</h2>
-    <p>My Dear PDF Studio เป็นเครื่องมือ PDF ออนไลน์สำหรับคนที่ต้องการจัดการเอกสารอย่างรวดเร็วผ่านเว็บเบราว์เซอร์ ไม่ว่าจะเป็นการแก้ไข PDF เพิ่มข้อความ วาดหรือเซ็นชื่อ แปลง PDF เป็น JPG สแกนเอกสาร และรวมไฟล์ PDF</p>
-    <div class="seo-grid">
-      <article>
-        <h3>แก้ไข PDF ออนไลน์</h3>
-        <p>เพิ่มข้อความ วาดลายเส้น ใส่รูปภาพ รูปทรง และลายเซ็นลงในเอกสาร PDF ได้โดยตรง</p>
-      </article>
-      <article>
-        <h3>แปลง PDF เป็น JPG</h3>
-        <p>แปลงแต่ละหน้าของ PDF เป็นภาพ JPG และดาวน์โหลดภาพหรือไฟล์ ZIP ได้</p>
-      </article>
-      <article>
-        <h3>รวมไฟล์ PDF</h3>
-        <p>เลือกไฟล์ PDF หลายไฟล์ จัดลำดับหน้า แล้วรวมเป็นเอกสาร PDF ไฟล์เดียว</p>
-      </article>
-      <article>
-        <h3>สแกนเอกสารเป็น PDF</h3>
-        <p>ใช้กล้องหรืออัปโหลดรูปเอกสาร แล้วรวมภาพหลายหน้าเป็นไฟล์ PDF</p>
-      </article>
+    <div class="f-card">
+      <div class="f-icon">📐</div>
+      <h3>ปรับขนาดรูปภาพ JPG</h3>
+      <p>ระบุความกว้างและความสูงเป็นพิกเซลได้เอง พร้อมเทคนิคย่อภาพแบบขั้นบันไดให้ภาพยังคมชัด ไม่แตก</p>
+      <button class="f-go" data-goto="resize">เริ่มเลย</button>
     </div>
-  </section>
+  </div>
 
   <footer>ทำด้วยหัวใจ 💗 — My Dear PDF Studio · ไฟล์ของคุณถูกประมวลผลในเบราว์เซอร์เท่านั้น ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์</footer>
 </section>
@@ -551,6 +495,51 @@ video#camPreview{width:100%; max-width:480px; border-radius:16px; box-shadow:var
   <div class="action-row" id="mergeActions" style="display:none;">
     <button class="btn-primary" id="mergeBuildBtn">รวมไฟล์ PDF 💗</button>
     <button class="btn-ghost" id="mergeResetBtn">เริ่มใหม่</button>
+  </div>
+</section>
+
+<!-- ===================== RESIZE IMAGE ===================== -->
+<section class="view" id="view-resize">
+  <div class="page-head">
+    <h2>ปรับขนาดรูปภาพ JPG</h2>
+    <p>ระบุความกว้าง–สูงเป็นพิกเซลได้ตามต้องการ ระบบย่อภาพแบบขั้นบันได (step-down) เพื่อให้ภาพยังคมชัด ไม่แตกลาย</p>
+  </div>
+
+  <div class="dropzone" id="resizeDropzone">
+    <div class="f-icon">📐</div>
+    <h3>ลากไฟล์รูปภาพมาวาง หรือเลือกไฟล์</h3>
+    <p>รองรับ .jpg .jpeg .png · ประมวลผลในเครื่องของคุณทั้งหมด</p>
+    <button class="btn-primary" id="resizePickBtn">เลือกไฟล์รูปภาพ</button>
+    <input type="file" id="resizeFileInput" accept="image/*">
+  </div>
+
+  <div id="resizeWorkspace" style="display:none; margin-top:22px;">
+    <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
+      <div style="flex:1; min-width:260px; text-align:center;">
+        <img id="resizePreviewImg" style="max-width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:var(--shadow);">
+        <p id="resizeOrigInfo" style="font-size:12.5px; color:var(--ink-soft); margin-top:10px;"></p>
+      </div>
+      <div style="flex:1; min-width:260px;">
+        <div class="editor-toolbar" style="flex-direction:column; align-items:stretch; gap:14px; padding:20px;">
+          <label style="font-size:13px; font-weight:600;">ความกว้าง (พิกเซล)
+            <input type="number" id="resizeWidthInput" min="1" style="width:100%; margin-top:6px; padding:10px 12px; border-radius:10px; border:1.5px solid var(--blush-2); font-family:'Prompt'; font-size:14px;">
+          </label>
+          <label style="font-size:13px; font-weight:600;">ความสูง (พิกเซล)
+            <input type="number" id="resizeHeightInput" min="1" style="width:100%; margin-top:6px; padding:10px 12px; border-radius:10px; border:1.5px solid var(--blush-2); font-family:'Prompt'; font-size:14px;">
+          </label>
+          <label style="font-size:13px; display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="resizeLockRatio" checked style="width:16px;height:16px;">
+            ล็อกสัดส่วนภาพ (แนะนำ)
+          </label>
+          <label style="font-size:13px; font-weight:600;">คุณภาพ JPG: <span id="resizeQualityVal">92%</span>
+            <input type="range" id="resizeQualityInput" min="60" max="100" value="92" style="width:100%; margin-top:6px;">
+          </label>
+          <button class="btn-primary" id="resizeApplyBtn">ปรับขนาดและดาวน์โหลด 💗</button>
+          <button class="btn-ghost" id="resizeResetBtn">เลือกรูปใหม่</button>
+        </div>
+        <div class="hint-banner" style="margin-top:14px;">ระบบใช้การย่อภาพทีละครึ่งจนใกล้ขนาดเป้าหมาย (step-down resampling) ซึ่งช่วยรักษาความคมชัดของภาพได้ดีกว่าการย่อขนาดครั้งเดียว โดยเฉพาะเมื่อย่อภาพขนาดใหญ่มาก ๆ</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1184,6 +1173,122 @@ document.getElementById('mergeBuildBtn').addEventListener('click', async ()=>{
   }
   const bytes = await outDoc.save();
   downloadBlob(new Blob([bytes],{type:'application/pdf'}), 'my-dear-merged.pdf');
+});
+
+/* =========================================================
+   RESIZE IMAGE (pixel-accurate, quality-preserving)
+   ========================================================= */
+let resizeImg = null;      // loaded Image()
+let resizeOrigName = 'image';
+let resizeRatio = 1;
+let resizeSyncing = false;
+
+const resizeDropzone = document.getElementById('resizeDropzone');
+const resizeFileInput = document.getElementById('resizeFileInput');
+document.getElementById('resizePickBtn').addEventListener('click', ()=> resizeFileInput.click());
+resizeFileInput.addEventListener('change', e=>{ if(e.target.files[0]) loadResizeImage(e.target.files[0]); });
+['dragover','drop'].forEach(evt=>resizeDropzone.addEventListener(evt, e=>e.preventDefault()));
+resizeDropzone.addEventListener('drop', e=>{
+  const f=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));
+  if(f) loadResizeImage(f);
+});
+
+async function loadResizeImage(file){
+  const dataURL = await readAsDataURL(file);
+  const img = new Image();
+  img.onload = ()=>{
+    resizeImg = img;
+    resizeOrigName = file.name.replace(/\.[^.]+$/, '');
+    resizeRatio = img.naturalWidth / img.naturalHeight;
+    document.getElementById('resizePreviewImg').src = dataURL;
+    document.getElementById('resizeOrigInfo').textContent =
+      `ต้นฉบับ: ${img.naturalWidth} × ${img.naturalHeight} พิกเซล · ${(file.size/1024).toFixed(0)} KB`;
+    resizeSyncing = true;
+    document.getElementById('resizeWidthInput').value = img.naturalWidth;
+    document.getElementById('resizeHeightInput').value = img.naturalHeight;
+    resizeSyncing = false;
+    resizeDropzone.style.display='none';
+    document.getElementById('resizeWorkspace').style.display='block';
+  };
+  img.src = dataURL;
+}
+
+const resizeWidthInput = document.getElementById('resizeWidthInput');
+const resizeHeightInput = document.getElementById('resizeHeightInput');
+const resizeLockRatio = document.getElementById('resizeLockRatio');
+resizeWidthInput.addEventListener('input', ()=>{
+  if(resizeSyncing) return;
+  if(resizeLockRatio.checked && resizeWidthInput.value){
+    resizeSyncing = true;
+    resizeHeightInput.value = Math.round(+resizeWidthInput.value / resizeRatio);
+    resizeSyncing = false;
+  }
+});
+resizeHeightInput.addEventListener('input', ()=>{
+  if(resizeSyncing) return;
+  if(resizeLockRatio.checked && resizeHeightInput.value){
+    resizeSyncing = true;
+    resizeWidthInput.value = Math.round(+resizeHeightInput.value * resizeRatio);
+    resizeSyncing = false;
+  }
+});
+document.getElementById('resizeQualityInput').addEventListener('input', e=>{
+  document.getElementById('resizeQualityVal').textContent = e.target.value+'%';
+});
+document.getElementById('resizeResetBtn').addEventListener('click', ()=>{
+  resizeImg = null;
+  document.getElementById('resizeWorkspace').style.display='none';
+  resizeDropzone.style.display='flex';
+  resizeFileInput.value='';
+});
+
+/* Step-down (progressive halving) resampling keeps images sharp when
+   shrinking a lot; a single direct draw tends to alias / go soft.
+   For enlarging, a high-quality single pass with smoothing is used. */
+function highQualityResizeToCanvas(img, targetW, targetH){
+  let curW = img.naturalWidth, curH = img.naturalHeight;
+  let srcCanvas = document.createElement('canvas');
+  srcCanvas.width = curW; srcCanvas.height = curH;
+  srcCanvas.getContext('2d').drawImage(img, 0, 0);
+
+  while (curW * 0.5 > targetW && curH * 0.5 > targetH) {
+    const nw = Math.round(curW * 0.5), nh = Math.round(curH * 0.5);
+    const tmp = document.createElement('canvas');
+    tmp.width = nw; tmp.height = nh;
+    const tctx = tmp.getContext('2d');
+    tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
+    tctx.drawImage(srcCanvas, 0, 0, nw, nh);
+    srcCanvas = tmp; curW = nw; curH = nh;
+  }
+
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = targetW; finalCanvas.height = targetH;
+  const fctx = finalCanvas.getContext('2d');
+  fctx.imageSmoothingEnabled = true; fctx.imageSmoothingQuality = 'high';
+  fctx.drawImage(srcCanvas, 0, 0, curW, curH, 0, 0, targetW, targetH);
+  return finalCanvas;
+}
+
+document.getElementById('resizeApplyBtn').addEventListener('click', ()=>{
+  if(!resizeImg) return;
+  const targetW = Math.max(1, Math.round(+resizeWidthInput.value || resizeImg.naturalWidth));
+  const targetH = Math.max(1, Math.round(+resizeHeightInput.value || resizeImg.naturalHeight));
+  const quality = (+document.getElementById('resizeQualityInput').value) / 100;
+  const btn = document.getElementById('resizeApplyBtn');
+  btn.textContent = 'กำลังปรับขนาด...'; btn.disabled = true;
+  setTimeout(()=>{
+    try{
+      const canvas = highQualityResizeToCanvas(resizeImg, targetW, targetH);
+      canvas.toBlob(blob=>{
+        downloadBlob(blob, `${resizeOrigName}-${targetW}x${targetH}.jpg`);
+        btn.textContent = 'ปรับขนาดและดาวน์โหลด 💗'; btn.disabled = false;
+      }, 'image/jpeg', quality);
+    }catch(err){
+      console.error(err);
+      alert('เกิดข้อผิดพลาดระหว่างปรับขนาดรูปภาพ กรุณาลองใหม่อีกครั้ง');
+      btn.textContent = 'ปรับขนาดและดาวน์โหลด 💗'; btn.disabled = false;
+    }
+  }, 30);
 });
 </script>
 </body>
